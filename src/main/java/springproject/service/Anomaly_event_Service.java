@@ -513,13 +513,13 @@ public class Anomaly_event_Service {
         // 8. 알람 조회 및 잠금
 
         Anomaly_event_Entity alarm = 
-            anomaly_event_Repository.findByIdForUpdate(anomalyId).orElse(null);
-
+            anomaly_event_Repository.findByIdForUpdate(anomalyId)
+                                    .orElse(null);                            
         if (alarm == null){
             throw new ResponseStatusException(
                 HttpStatus.NOT_FOUND,"해당 알람이 없습니다.");
         }
-        
+
         requireProcessPermission(loginUser, alarm);
 
         // 9. 잠금 전에 조회한 공정 실행과 같은지 확인
