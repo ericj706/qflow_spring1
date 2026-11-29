@@ -267,9 +267,11 @@ public class Process_execution_Service {
         }
 
         // 다음 공정이 있고, 알람과 검사 조건을 모두 충족하면 자동 시작
-        boolean startNext = nextProcessCode != null && alarmsHandled && qcBlockReason == null;
+        boolean startNext = nextProcessCode != null 
+            && alarmsHandled 
+            && qcBlockReason == null;
         
-        // . 자동 시작할 공정이 이미 진행 중인지 확인
+        // 자동 시작할 공정이 이미 진행 중인지 확인
         if(startNext){
             long nextCount = pr.countByBatchAndProcessAndStatus(batchId, nextProcessCode, "진행중");
             if(nextCount > 0){throw new ResponseStatusException(HttpStatus.CONFLICT,"다음 공정이 이미 진행 중입니다. 실행 이력을 확인해 주세요.");}
