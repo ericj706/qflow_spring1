@@ -112,7 +112,8 @@ public interface Anomaly_event_Repository extends JpaRepository<Anomaly_event_En
             FROM Anomaly_event_Entity a
             WHERE a.anomalyId = :anomalyId
             """)
-    Optional<Anomaly_event_Entity> findByIdForUpdate(@Param("anomalyId") Long anomalyId);
+    Optional<Anomaly_event_Entity> findByIdForUpdate(
+        @Param("anomalyId") Long anomalyId);
         // =====================================================
         // 이상 알림 팝업 전용 조회
         // - CSV 가져오기 데이터 제외
