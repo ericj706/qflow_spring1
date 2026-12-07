@@ -138,7 +138,6 @@ public class Simulation_Service {
         processStartedAt = null;
         materialTotal = BigDecimal.ZERO;
         emit("batches", generator.generateLot(packagingUnits));
-        waitingReason = "공정 시작 버튼을 눌러 주세요.";
     }
 
     // 시작 Controller가 커밋 성공 후 호출한다. 다른 LOT와 중복 연결은 무시한다.
@@ -207,6 +206,9 @@ public class Simulation_Service {
     // 같은 요청을 재사용하며 저장 성공 후에만 미저장 상태를 해제한다.
     private void savePending() {
         apiClient.save(pending.tableName(), pending.data());
+        if ("batches".equals(pending.tableName())) {
+            waitingReason = "공정 시작 버튼을 눌러 주세요.";
+        }
         remember(pending);
         pending = null;
         lastError = null;

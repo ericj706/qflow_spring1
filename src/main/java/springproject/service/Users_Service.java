@@ -2,8 +2,10 @@ package springproject.service;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import lombok.RequiredArgsConstructor;
 import springproject.model.dto.Users_Dto;
@@ -28,7 +30,7 @@ public class Users_Service {
     public Users_Dto findOne(Integer userId) {
         return ur.findById(userId)
                 .map(Users_Dto::from)
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 유저 ID"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "존재하지 않는 유저 ID"));
     }
 
     //로그인
@@ -40,21 +42,15 @@ public class Users_Service {
         // 1. React가 전달하는 사원 번호로 사용자 조회
         Users_Entity user = ur.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 사원 번호입니다."));
-
-        // 2. 계정 활성화 여부 확인 (isActive가 true/1 인지)
         if (user.getIsActive() == null || !user.getIsActive()) {
             throw new IllegalStateException("활성화되지 않은 계정입니다. 관리자에게 문의하세요.");
         }
-
-        // 3. 비밀번호 검증 (DB의 passwordHash와 비교)
         if (user.getPasswordHash() == null || !user.getPasswordHash().equals(password)) {
             throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
         }
-
-        // 4. 세션에 로그인 정보 저장
         session.setAttribute("LOGIN_USER_ID", user.getUserId());
         session.setAttribute("LOGIN_USER_NAME", user.getUserName());
-        session.setAttribute("LOGIN_USER_ROLE", user.getRole()); // "최고관리자" 또는 "1~5공정관리자"
+        session.setAttribute("LOGIN_USER_ROLE", user.getRole());
 
         // 5. 민감정보가 제외된 기존 Users_Dto 반환
         return Users_Dto.from(user);

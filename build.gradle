@@ -1,6 +1,6 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.1.1'
+	id 'org.springframework.boot' version '4.1.2'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -32,18 +32,14 @@ dependencies { // start.spring.io
 	// 5. Spring Reactive Web : HTTP 통신
 	implementation 'org.springframework.boot:spring-boot-starter-webflux'
 
-	// 6. XML 파싱
-	implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.22.2'
-
-	// LocalDateTime JSON 변환
-	implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
-	
 	// 7. CSV 파싱
 	implementation 'com.opencsv:opencsv:5.12.0'
 
 	// 8.
 	implementation 'org.springframework.security:spring-security-crypto'
 
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
 }
 
