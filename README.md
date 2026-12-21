@@ -39,13 +39,13 @@
 
 ### 화면 구성
 
-| 공정 모니터링 | 품질 검사·이상 이력 |
+| 공정 모니터링 | 품질·불량 관리 |
 | :---: | :---: |
-| <!-- 공정 모니터링 화면 이미지 삽입 --> | <!-- 품질 검사·이상 이력 화면 이미지 삽입 --> |
+| <img width="646" height="354" alt="스크린샷 2026-10-15 172852 1" src="https://github.com/user-attachments/assets/3884bc44-4d56-4bb6-b82e-2bba9a6a9f25" />
+ | <img width="680" height="347" alt="스크린샷 2026-10-15 173246 1" src="https://github.com/user-attachments/assets/cb79fb51-19cb-4cf9-af62-1c31e12fde75" />
+ | <img width="340" height="743" alt="스크린샷 2026-11-26 131405 1" src="https://github.com/user-attachments/assets/a3001986-e76d-4280-b9e2-b87d3076e98f" />
+ |
 
-### 프로토타입
-
-<!-- 프로토타입 이미지 삽입 -->
 
 <br />
 
@@ -88,7 +88,7 @@
 
 ## 🛠️ 프로젝트 아키텍처
 
-<!-- 프로젝트 아키텍처 이미지 삽입 -->
+<img width="1742" height="830" alt="Group 28" src="https://github.com/user-attachments/assets/13ebabc5-69b3-4bdb-ae0f-aa25df9960ce" />
 
 관리자 웹은 Spring REST API로 LOT·공정·품질 정보를 조회하고 변경합니다. 서버는 Controller에서 요청을 받고 Service에서 공정 전환과 품질 검사에 필요한 업무 규칙을 적용하며, Repository를 통해 MySQL에 데이터를 저장합니다.
 
