@@ -39,9 +39,9 @@
 
 ### 화면 구성
 
-| 공정 대시보드 | 품질·불량 관리 | 이상 감지 팝업 | 공정 센서 모니터링 |
-| :---: | :---: | :---: | :---: |
-| <img width="646" height="354" alt="스크린샷 2026-10-15 172852 1" src="https://github.com/user-attachments/assets/638ab1a1-65c0-4506-bf06-1ae68bb23cc1" /> | <img width="670" height="339" alt="스크린샷 2026-10-15 173102 1" src="https://github.com/user-attachments/assets/0e1329fb-8ba5-4d41-b24f-2c9bf80c737c" /> | <img width="340" height="743" alt="스크린샷 2026-11-26 131405 1" src="https://github.com/user-attachments/assets/0db080b1-ac8f-4003-89bb-3062c15f2b46" /> | <img width="543" height="683" alt="스크린샷 2026-11-26 131436 1" src="https://github.com/user-attachments/assets/eeeec7dd-9d9c-4862-8ed4-4f6893eacdb3" /> |
+| 공정 대시보드 | 이상 감지 팝업 | 공정 센서 모니터링 |
+| :---: | :---: | :---: |
+| <img width="646" height="354" alt="스크린샷 2026-10-15 172852 1" src="https://github.com/user-attachments/assets/638ab1a1-65c0-4506-bf06-1ae68bb23cc1" /><br /><br /><strong>품질·불량 관리</strong><br /><br /><img width="670" height="339" alt="스크린샷 2026-10-15 173102 1" src="https://github.com/user-attachments/assets/0e1329fb-8ba5-4d41-b24f-2c9bf80c737c" /> | <img width="340" height="743" alt="스크린샷 2026-11-26 131405 1" src="https://github.com/user-attachments/assets/0db080b1-ac8f-4003-89bb-3062c15f2b46" /> | <img width="543" height="683" alt="스크린샷 2026-11-26 131436 1" src="https://github.com/user-attachments/assets/eeeec7dd-9d9c-4862-8ed4-4f6893eacdb3" /> |
 
 
 
