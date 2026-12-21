@@ -1,109 +1,122 @@
 <div align="center">
 
+<!-- 프로젝트 로고 이미지 삽입 -->
+
 # Q-FLOW
 
 ### 가상 제조 공정 기반 생산·품질 통합 관리 시스템
 
-LOT 단위의 생산 흐름부터 개별 제품의 검사 결과까지 연결하는 **웹 기반 MES**
+마스크팩 생산 LOT의 진행 상태부터 개별 포장 제품의 검사 결과까지 추적하는 웹 기반 MES
 
-<img src="https://img.shields.io/badge/Java-17-437291?style=flat-square" alt="Java 17" />
-<img src="https://img.shields.io/badge/Spring_Boot-4.1.1-6DB33F?style=flat-square&amp;logo=springboot&amp;logoColor=white" alt="Spring Boot 4.1.1" />
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&amp;logo=mysql&amp;logoColor=white" alt="MySQL" />
-<img src="https://img.shields.io/badge/React-20232A?style=flat-square&amp;logo=react&amp;logoColor=61DAFB" alt="React" />
+[실시간 데이터 생성기](SIMULATION.md) · [관리자 접근 권한](ACCESS_CONTROL.md)
 
-[프로젝트 소개](#프로젝트-소개) · [기획 배경과 문제 정의](#기획-배경과-문제-정의) · [주요 기능](#주요-기능) · [기술 스택](#기술-스택) · [핵심 설계](#핵심-설계)
+<!-- 프로젝트 기간 입력 -->
 
 </div>
 
----
+<br />
 
-## 프로젝트 소개
+## 📝 소개
 
-**Q-FLOW**는 마스크팩 제조의 **원료 칭량 → 가열·혼합 → 냉각 → 벌크 검사 → 최종 포장 검사**를 관리하는 가상 제조 실행 시스템입니다.
+**Q-FLOW**는 마스크팩 제조의 원료 칭량부터 최종 포장 검사까지 연결하는 제조 실행 시스템(MES)입니다. 공정마다 발생하는 측정값과 검사 결과를 LOT 번호와 공정 실행번호로 연결해 관리자가 생산 진행 상황과 이상 발생 지점을 추적할 수 있습니다.
 
-공정별 측정값과 검사 결과를 LOT 및 공정 실행번호로 연결하고, 알람 처리 상태와 품질 검사·승인 조건에 따라 다음 공정의 진행 여부를 판단합니다. 서버 내부의 데이터 생성기를 통해 실제 설비 없이도 생산·품질 관리 흐름을 검증할 수 있도록 구성했습니다.
+공정별 관리자가 알람을 확인하고 조치 결과를 기록하면, 서버는 알람 처리 상태와 품질 검사·승인 결과를 확인해 후속 공정의 진행 여부를 결정합니다. 서버 내 데이터 생성기가 원료 칭량값, 센서값, 검사 결과를 저장하므로 실제 장비 없이도 전체 공정과 예외 상황을 시연할 수 있습니다.
 
-
-## 기획 배경과 문제 정의
-
-제조 데이터는 원료, 센서, 벌크 검사, 포장 제품처럼 서로 다른 단위로 발생합니다. 이를 개별적으로 조회하는 데 그치면 특정 LOT의 진행 상태나 불량 발생 과정을 파악하기 어렵습니다. 또한 공정 종료, 알람 확인, 조치 완료, 검사 합격은 서로 다른 상태이므로 후속 공정의 진행 기준을 구분할 필요가 있습니다.
-
-Q-FLOW는 **“검사 이상을 발견한 뒤, 다음 공정은 어떻게 통제할 것인가?”**라는 질문에서 출발했습니다.
-
-| 해결하고자 한 문제 | 구현 방향 |
-| --- | --- |
-| 분산된 공정·검사 데이터로 생산 이력을 추적하기 어려움 | LOT와 공정 실행번호를 기준으로 측정·검사·제품 이력 연결 |
-| 공정 종료만으로는 다음 단계의 진행 가능 여부를 판단하기 어려움 | 알람 처리 및 품질 검사·승인 조건을 함께 검증 |
-| 실제 설비 없이 제조 흐름과 이상 상황을 검증하기 어려움 | 공정 실행 상태에 연동되는 주기적 데이터 생성기 구현 |
-| 여러 관리자의 요청으로 권한 위반이나 조치 이력 충돌이 발생할 수 있음 | 서버 측 역할 검사와 잠금·상태 검증 적용 |
-
-## 주요 기능
-
-| 기능 | 내용 |
-| --- | --- |
-| **LOT·공정 관리** | 대기 LOT 등록, 공정 시작·종료·재개, 실행 이력 및 담당자 관리 |
-| **제조 데이터 생성** | 공정 시작 이후 측정값 생성·저장, 기본 LOT당 포장 제품 100개 생성 |
-| **공정 모니터링** | LOT별 진행 상태와 공정별 측정값 조회, 센서 변화 및 불량률 차트 제공 |
-| **품질 검사·승인** | LOT 단위 벌크 검사와 개별 제품 검사를 구분하고, 자동 합격 또는 수동 승인 조건에 따라 진행 제어 |
-| **이상 감지·조치** | 활성 규칙에 따른 정상·주의·심각 판정, 알림 확인과 조치 내용 기록 |
-| **규칙·변경 이력** | 규칙 개정 시 이전 기준 보존, 이상 발생 및 데이터 변경 이력 조회 |
-| **관리자 권한** | 최고관리자와 1~5공정 관리자를 구분하여 화면 및 API 작업 범위 제어 |
-
-### 제조 공정 흐름
+**제조 공정**
 
 ```text
-대기 LOT 등록
-    ↓ 관리자 공정 시작
-원료 칭량 → 가열·혼합 → 냉각 → 벌크 검사 → 최종 포장 검사
-                              │                  │
-                         검사·승인 조건 검증   제품별 품질 판정
-                              │                  │
-                         충족 시 다음 공정    LOT 생산 완료
+대기 LOT 등록 → 원료 칭량 → 가열·혼합 → 냉각 → 벌크 검사 → 최종 포장 검사
 ```
 
-진행을 막는 알람이나 미충족 검사 조건이 있으면 다음 공정을 보류합니다. 벌크 검사 불합격 시 LOT 폐기를, 최종 포장 검사에서는 불합격 제품의 폐기 확정을 처리합니다.
+| 주요 기능 | 설명 |
+| --- | --- |
+| LOT·공정 관리 | LOT 등록, 공정 시작·종료·재개, 실행 이력 조회 |
+| 공정 데이터 생성 | 공정 실행과 연동하여 원료 실측량, 센서값, 벌크 검사 및 포장 제품 데이터를 생성·저장 |
+| 공정 모니터링 | LOT별 진행 상태, 온도·교반속도 등의 측정값과 불량률을 조회 |
+| 품질 검사·승인 | LOT 단위로 벌크를 검사하고 개별 포장 제품의 합격·폐기 여부를 기록 |
+| 이상 감지·조치 | 활성 규칙에 따라 이상을 판정하고, 알람 확인·조치 이력과 규칙 개정 이력을 관리 |
+| 관리자 권한 | 최고관리자와 1~5공정 관리자의 시스템 설정 및 업무 처리 권한을 구분 |
 
-## 기술 스택
+### 화면 구성
 
-### 백엔드 · 이 저장소
+| 공정 모니터링 | 품질 검사·이상 이력 |
+| :---: | :---: |
+| <!-- 공정 모니터링 화면 이미지 삽입 --> | <!-- 품질 검사·이상 이력 화면 이미지 삽입 --> |
 
-| 구분 | 기술 | 활용 |
-| --- | --- | --- |
-| 언어·프레임워크 | Java 17, Spring Boot 4.1.1, Spring MVC | REST API 및 공정·품질 업무 로직 |
-| 데이터 저장 | MySQL, Spring Data JPA, Hibernate | 엔티티 연관관계 및 생산·검사 이력 관리 |
-| 인증·인가 | HttpSession, Spring MVC Interceptor | 세션 사용자와 DB의 현재 역할·활성 상태 확인 |
-| 주기 실행·통신 | Spring Scheduler, RestClient | 제조 데이터 생성 주기 관리 및 기존 API 재사용 |
-| 정합성·동시성 | `@Transactional`, JPA 비관적 락 | 변경 작업의 원자성과 동시 수정 시 조치 이력 보호 |
-| 빌드·보조 도구 | Gradle, Lombok, OpenCSV | 의존성 관리, 반복 코드 축소, CSV 처리 |
+### 프로토타입
 
-### 프론트엔드 · 연계 프로젝트
+<!-- 프로토타입 이미지 삽입 -->
 
-| 구분 | 기술 | 활용 |
-| --- | --- | --- |
-| 화면·개발 환경 | JavaScript, React, Vite | 관리자용 웹 화면과 개발·빌드 환경 |
-| 라우팅·API | React Router, Axios | 역할별 화면 접근 및 세션 기반 API 연동 |
-| 시각화 | Chart.js, react-chartjs-2 | 공정 측정값 및 불량률 차트 |
-| 알림 갱신 | React Hooks, Polling | 5초 주기 알림 조회와 화면 상태 갱신 |
+<br />
 
-## 핵심 설계
+## 🗂️ APIs
 
-**1. LOT와 개별 제품의 추적성**
+관리자 웹에서 사용하는 대표 REST API입니다. 보호된 API는 로그인 세션과 작업별 관리자 권한을 확인합니다.
 
-`batches`를 중심으로 공정 실행·측정·검사 데이터를 연결합니다. 공정 실행과 반복 수집되는 센서값을 분리하고, 벌크는 LOT 단위로, 포장 제품은 `pouch_id` 단위로 관리합니다.
+| 구분 | 주요 API |
+| --- | --- |
+| 로그인·세션 | `POST /mask/users/login` · `GET /mask/users/me` · `POST /mask/users/logout` |
+| LOT | `GET /mask/batches` · `GET /mask/batches/{batchId}` · `POST /mask/batches` |
+| 공정 실행 | `POST /mask/process-executions` · `PATCH /mask/process-executions/{execution_id}/finish` · `PATCH /mask/process-executions/{execution_id}/resume` |
+| 원료·센서 데이터 | `GET /mask/material-dispensing` · `GET /mask/sensor-telemetries` |
+| 벌크 검사·승인 | `GET /mask/bulk-qc` · `PATCH /mask/process-executions/{execution_id}/qc-approval` |
+| 최종 포장 검사 | `GET /mask/filling-packagings` · `PATCH /mask/filling-packagings/{pouch_id}/result` · `PATCH /mask/filling-packagings/{pouch_id}/discard` |
+| 이상 알람·규칙 | `GET /mask/anomaly-events` · `PATCH /mask/anomaly-events/{anomalyId}/confirm` · `PATCH /mask/anomaly-events/{anomalyId}/action` · `GET /mask/anomaly-rules` |
+| 데이터 생성기 | `GET /mask/simulation/status` · `POST /mask/simulation/start` · `POST /mask/simulation/stop` |
 
-**2. 업무 조건에 따른 공정 전환**
+[API Controller 코드](src/main/java/springproject/controller/) · [API 접근 권한](ACCESS_CONTROL.md#서버)
 
-공정 서비스가 알람 처리와 검사·승인 조건을 판단하고, 생성기는 반환된 실행정보에 따라 다음 공정의 데이터 생성을 이어갑니다. 공정의 종료와 후속 공정의 시작을 구분했습니다.
+<br />
 
-**3. 규칙 변경 이후에도 판정 근거 보존**
+## ⚙ 기술 스택
 
-규칙 수정 시 기존 규칙을 비활성화하고 수정본을 새로 저장합니다. 기존 이상 이력이 당시 적용된 규칙을 계속 참조하도록 구성했습니다.
+### Back-end
 
-**4. 동시 조치 요청으로부터 이력 보호**
+| 구분 | 기술 |
+| --- | --- |
+| 언어·프레임워크 | Java 17, Spring Boot 4.1.1, Spring MVC |
+| 데이터 접근 | Spring Data JPA, Hibernate |
+| 인증·인가 | `HttpSession`, Spring MVC Interceptor, Spring Security Crypto |
+| 스케줄링·통신 | Spring Scheduler, `RestClient` |
+| 보조 라이브러리 | Lombok, OpenCSV |
 
-조치 대상의 잠금 조회와 완료 상태 검증을 적용합니다. 완료된 알림에 동일 담당자·동일 내용이 다시 요청되면 기존 결과를 반환하고, 다른 조치 요청은 `409 Conflict`로 차단합니다.
+### Front-end
 
-## 상세 문서
+| 구분 | 기술 |
+| --- | --- |
+| 화면·빌드 | JavaScript, React, Vite |
+| 라우팅·API 연동 | React Router, Axios |
+| 차트·알림 | Chart.js, react-chartjs-2, 주기 조회(Polling) |
 
-- [실시간 데이터 생성기 구조와 실행 흐름](SIMULATION.md)
-- [관리자 접근 권한과 서버 인가 정책](ACCESS_CONTROL.md)
+### Infra
+
+- **MySQL**에 생산 LOT, 공정 실행, 측정값과 품질 검사 이력을 저장합니다.
+
+### Tools
+
+- **Gradle**로 백엔드를 빌드하고, **Git·GitHub**로 코드를 관리합니다.
+
+<br />
+
+## 🛠️ 프로젝트 아키텍처
+
+<!-- 프로젝트 아키텍처 이미지 삽입 -->
+
+관리자 웹은 Spring REST API로 LOT·공정·품질 정보를 조회하고 변경합니다. 서버는 Controller에서 요청을 받고 Service에서 공정 전환과 품질 검사에 필요한 업무 규칙을 적용하며, Repository를 통해 MySQL에 데이터를 저장합니다.
+
+서버 내 스케줄러는 진행 중인 공정에 맞는 샘플을 생성하고 기존 REST API로 저장합니다. 데이터는 **LOT 번호 → 공정 실행번호 → 측정·검사 기록**으로 연결되며, 최종 포장 제품은 `pouch_id`로 식별합니다.
+
+<br />
+
+## 🤔 기술적 이슈와 해결 과정
+
+- **공정 종료 후 후속 공정의 진행 여부 판단**
+  - 공정 종료와 전환을 구분했습니다. 진행을 막는 알람이나 승인 대기가 있으면 후속 공정을 보류하고, 조건이 충족되면 종료·재개 응답을 통해 다음 실행을 연결합니다. [공정 전환 로직](src/main/java/springproject/service/Process_execution_Service.java)
+- **실제 장비 없이 공정 데이터와 예외 흐름 검증**
+  - 스케줄러와 데이터 생성기를 연결해 공정별 측정·검사 요청을 기존 저장 API로 보냅니다. 저장에 실패한 요청을 보관하고, 재시도 시 같은 샘플을 사용하도록 구성했습니다. [생성기 실행 흐름](SIMULATION.md)
+- **규칙 개정 후에도 이전 이상 판정의 근거 보존**
+  - 기존 규칙을 비활성화하고 수정본을 새로 저장합니다. 이미 생성된 이상 이력은 판정 당시 참조한 규칙을 유지합니다. [규칙 개정 로직](src/main/java/springproject/service/Anomaly_rule_Service.java)
+- **동시 요청으로 인한 조치 이력 충돌 방지**
+  - 트랜잭션에서 조치 대상을 잠그고 상태를 확인합니다. 완료된 조치와 동일한 요청은 기존 결과를 반환하고, 내용이 충돌하면 `409 Conflict`로 응답합니다. [알람 조치 로직](src/main/java/springproject/service/Anomaly_event_Service.java)
+- **관리자별 변경 권한 적용**
+  - 서버에서 로그인 세션과 DB의 최신 역할·활성 상태를 확인합니다. 역할에 따라 시스템 설정과 원료·센서·검사 데이터 변경 범위를 제한합니다. [관리자 접근 정책](ACCESS_CONTROL.md)
