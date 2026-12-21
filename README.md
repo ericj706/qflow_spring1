@@ -6,7 +6,8 @@
 
 ### 가상 제조 공정 기반 생산·품질 통합 관리 시스템
 
-**Java 17 · Spring Boot 4.1.1 · Spring Data JPA · MySQL · React · Vite · Gradle**
+<img src="https://img.shields.io/badge/Java-21-437291?style=flat-square" alt="Java 21">
+<img src="https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=flat-square&amp;logo=springboot&amp;logoColor=white" alt="Spring Boot 4.2.0"> · Spring Data JPA · MySQL · React · Vite · Gradle
 
 마스크팩 생산 LOT의 진행 상태부터 개별 포장 제품의 검사 결과까지 추적하는 웹 기반 MES
 <br />
