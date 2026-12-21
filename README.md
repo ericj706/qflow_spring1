@@ -39,8 +39,10 @@
 
 ### 화면 구성
 
-| 공정 모니터링 | 품질·불량 관리 | 이상 감지 팝업 |
-| :---: | :---: | :---: |
+| 공정 모니터링 | 이상 감지 팝업 |
+| 품질·불량 관리 |
+| :---: | :---: |
+| :---: |
 | <img width="646" height="354" alt="스크린샷 2026-10-15 172852 1" src="https://github.com/user-attachments/assets/3884bc44-4d56-4bb6-b82e-2bba9a6a9f25" /> | <img width="680" height="347" alt="스크린샷 2026-10-15 173246 1" src="https://github.com/user-attachments/assets/cb79fb51-19cb-4cf9-af62-1c31e12fde75" /> | <img width="340" height="743" alt="스크린샷 2026-11-26 131405 1" src="https://github.com/user-attachments/assets/a3001986-e76d-4280-b9e2-b87d3076e98f" /> |
 
 
