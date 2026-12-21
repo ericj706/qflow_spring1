@@ -50,19 +50,7 @@
 <br />
 
 ## 🗂️ APIs
-
 관리자 웹에서 사용하는 대표 REST API입니다. 보호된 API는 로그인 세션과 작업별 관리자 권한을 확인합니다.
-
-| 구분 | 주요 API |
-| --- | --- |
-| 로그인·세션 | `POST /mask/users/login` · `GET /mask/users/me` · `POST /mask/users/logout` |
-| LOT | `GET /mask/batches` · `GET /mask/batches/{batchId}` · `POST /mask/batches` |
-| 공정 실행 | `POST /mask/process-executions` · `PATCH /mask/process-executions/{execution_id}/finish` · `PATCH /mask/process-executions/{execution_id}/resume` |
-| 원료·센서 데이터 | `GET /mask/material-dispensing` · `GET /mask/sensor-telemetries` |
-| 벌크 검사·승인 | `GET /mask/bulk-qc` · `PATCH /mask/process-executions/{execution_id}/qc-approval` |
-| 최종 포장 검사 | `GET /mask/filling-packagings` · `PATCH /mask/filling-packagings/{pouch_id}/result` · `PATCH /mask/filling-packagings/{pouch_id}/discard` |
-| 이상 알람·규칙 | `GET /mask/anomaly-events` · `PATCH /mask/anomaly-events/{anomalyId}/confirm` · `PATCH /mask/anomaly-events/{anomalyId}/action` · `GET /mask/anomaly-rules` |
-| 데이터 생성기 | `GET /mask/simulation/status` · `POST /mask/simulation/start` · `POST /mask/simulation/stop` |
 
 [API Controller 코드](src/main/java/springproject/controller/) · [API 접근 권한](ACCESS_CONTROL.md#서버)
 
