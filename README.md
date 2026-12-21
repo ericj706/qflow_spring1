@@ -1,6 +1,6 @@
 <div align="center">
-
-<!-- 프로젝트 로고 이미지 삽입 -->
+  
+<img width="261" height="98" alt="image 8407" src="https://github.com/user-attachments/assets/ba74c470-47f6-498e-9011-e74c0cdbaf68" />
 
 # Q-FLOW
 
@@ -9,8 +9,8 @@
 **Java 17 · Spring Boot 4.1.1 · Spring Data JPA · MySQL · React · Vite · Gradle**
 
 마스크팩 생산 LOT의 진행 상태부터 개별 포장 제품의 검사 결과까지 추적하는 웹 기반 MES
-
-<!-- 프로젝트 기간 입력 -->
+*개발 기간*
+2026.09.15 - 2026.10.16
 
 </div>
 
@@ -39,10 +39,9 @@
 
 ### 화면 구성
 
-| 공정 대시보드 | 이상 감지 팝업 | 공정 센서 모니터링 |
+| 공정 모니터링 | 이상 감지 팝업 | 실시간 센서 모니터링 |
 | :---: | :---: | :---: |
-| <img width="646" height="354" alt="스크린샷 2026-10-15 172852 1" src="https://github.com/user-attachments/assets/638ab1a1-65c0-4506-bf06-1ae68bb23cc1" /><br /><br /><strong>품질·불량 관리</strong><br /><br /><img width="670" height="339" alt="스크린샷 2026-10-15 173102 1" src="https://github.com/user-attachments/assets/0e1329fb-8ba5-4d41-b24f-2c9bf80c737c" /> | <img width="340" height="743" alt="스크린샷 2026-11-26 131405 1" src="https://github.com/user-attachments/assets/0db080b1-ac8f-4003-89bb-3062c15f2b46" /> | <img width="543" height="683" alt="스크린샷 2026-11-26 131436 1" src="https://github.com/user-attachments/assets/eeeec7dd-9d9c-4862-8ed4-4f6893eacdb3" /> |
-
+| <img width="680" height="347" alt="스크린샷 2026-10-15 173246 1" src="https://github.com/user-attachments/assets/49f94783-b0e5-4141-b33b-ff4b9b76eb87" /><br /><br /><strong>품질·불량 관리</strong><br /><br /><img width="670" height="339" alt="스크린샷 2026-10-15 173102 1" src="https://github.com/user-attachments/assets/0e1329fb-8ba5-4d41-b24f-2c9bf80c737c" /> | <img width="340" height="743" alt="스크린샷 2026-11-26 131405 1" src="https://github.com/user-attachments/assets/0db080b1-ac8f-4003-89bb-3062c15f2b46" /> | <img width="543" height="683" alt="스크린샷 2026-11-26 131436 1" src="https://github.com/user-attachments/assets/eeeec7dd-9d9c-4862-8ed4-4f6893eacdb3" /> |
 
 
 <br />
@@ -88,7 +87,7 @@
 
 <img width="1742" height="830" alt="Group 28" src="https://github.com/user-attachments/assets/13ebabc5-69b3-4bdb-ae0f-aa25df9960ce" />
 
-관리자 웹은 Spring REST API로 LOT·공정·품질 정보를 조회하고 변경합니다. 서버는 Controller에서 요청을 받고 Service에서 공정 전환과 품질 검사에 필요한 업무 규칙을 적용하며, Repository를 통해 MySQL에 데이터를 저장합니다.
+사용자(관리자) 웹은 Spring REST API로 LOT·공정·품질 정보를 조회하고 변경합니다. 서버는 Controller에서 요청을 받고 Service에서 공정 전환과 품질 검사에 필요한 업무 규칙을 적용하며, Repository를 통해 MySQL에 데이터를 저장합니다.
 
 서버 내 스케줄러는 진행 중인 공정에 맞는 샘플을 생성하고 기존 REST API로 저장합니다. 데이터는 **LOT 번호 → 공정 실행번호 → 측정·검사 기록**으로 연결되며, 최종 포장 제품은 `pouch_id`로 식별합니다.
 
