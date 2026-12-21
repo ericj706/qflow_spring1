@@ -6,9 +6,9 @@
 
 ### 가상 제조 공정 기반 생산·품질 통합 관리 시스템
 
-마스크팩 생산 LOT의 진행 상태부터 개별 포장 제품의 검사 결과까지 추적하는 웹 기반 MES
+**Java 17 · Spring Boot 4.1.1 · Spring Data JPA · MySQL · React · Vite · Gradle**
 
-[실시간 데이터 생성기](SIMULATION.md) · [관리자 접근 권한](ACCESS_CONTROL.md)
+마스크팩 생산 LOT의 진행 상태부터 개별 포장 제품의 검사 결과까지 추적하는 웹 기반 MES
 
 <!-- 프로젝트 기간 입력 -->
 
